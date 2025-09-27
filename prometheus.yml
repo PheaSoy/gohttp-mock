@@ -1,0 +1,63 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+# - "first_rules.yml"
+# - "second_rules.yml"
+
+scrape_configs:
+  # GoHTTP Mock Services
+  - job_name: 'gohttp-mock-main'
+    static_configs:
+      - targets: ['gohttp-mock-main:9999']
+    metrics_path: '/gohttp-mock/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  - job_name: 'gohttp-mock-service-a'
+    static_configs:
+      - targets: ['gohttp-mock-service-a:9999']
+    metrics_path: '/service-a/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  - job_name: 'gohttp-mock-service-b'
+    static_configs:
+      - targets: ['gohttp-mock-service-b:9999']
+    metrics_path: '/service-b/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  - job_name: 'gohttp-mock-service-c'
+    static_configs:
+      - targets: ['gohttp-mock-service-c:9999']
+    metrics_path: '/service-c/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  - job_name: 'gohttp-mock-chaos'
+    static_configs:
+      - targets: ['gohttp-mock-chaos:9999']
+    metrics_path: '/chaos-test/metrics'
+    scrape_interval: 15s
+    scrape_timeout: 10s
+
+  - job_name: 'gohttp-mock-httpbin'
+    static_configs:
+      - targets: ['gohttp-mock-httpbin:9999']
+    metrics_path: '/httpbin-test/metrics'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+
+  # Nginx Load Balancer
+  - job_name: 'nginx'
+    static_configs:
+      - targets: ['nginx-lb:80']
+    metrics_path: '/nginx-status'
+    scrape_interval: 30s
+
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
